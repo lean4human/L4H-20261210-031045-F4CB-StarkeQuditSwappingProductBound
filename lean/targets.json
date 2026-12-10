@@ -24,6 +24,30 @@
           "value": "猜想中的因子 $1/(d-1)$ 若成立，就将二能级和三能级情形的精确乘积公式推广为适用于任意维数的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes dimensions two and three, coefficients equal to zero and probability-zero outcomes. The average uses the zero summand for impossible outcomes and divides by the Hilbert norm only on the other branch.",
+        "correspondence": {
+          "conclusion": "The mean of the unscaled conditional entanglements weighted by outcome probabilities is at most the product of the unscaled input entanglements divided by d minus one.",
+          "correspondence": "ZMod d implements the modular indices and the conditional state uses a delta function for each supported basis ket. The norm, probability, entanglement and average map term by term to the manuscript.",
+          "definitions": "Equations (4) and (7) give the phase and generalized Bell basis. Equations (19), (20), (24) and (25) specify the inputs and measure, and Eqs. (30), (31), (35), (37) and (41) define the conditional amplitudes, probabilities and mean.",
+          "hypotheses": "All subsystems have one common integer dimension of at least two. The two pure inputs in the displayed basis carry arbitrary complex coefficients subject to separate unit squared norms.",
+          "reviewer": "site-review-CVZS2yLExbt8uy5Mjlu7Sxl-6pVjIlPTgBvVKSMzdG8",
+          "scope": "The positive conjecture covers every permitted dimension and input pair. The dimension-normalized restatement and the fixed distinct-index shifted sum in the paragraph after Eq. (59) are equivalent formulations.",
+          "source_statement": "ArXiv:2508.00813v2, Section IV.B, p. 8, Eq. (59) states the improved product upper bound for the post-measurement average. Section V reiterates the same conjecture for general qudit systems."
+        },
+        "dependencies": "The target uses the generalized Bell and orthonormal basis conventions as explicit amplitude formulas in Mathlib. Its six helper definitions and the proposition have the same code bodies as the fixed upstream declaration after renaming.",
+        "domains": "The dimension lives in ℕ and is at least two. Residues in ZMod d index complex coefficient functions and Bell outcomes. Probabilities, entanglements and the denominator belong to ℝ.",
+        "evidence": {
+          "audit_sha256": "a43f45f63804bb9f6f49fccbc96dda6fb23350ee23020b5deb05a8fd7978023b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ac0100c1385f26add610a402eba8dd1ad1ebd0bda5d212766eb576b56ca46445"
+        },
+        "nonvacuity": "Both input norms can be one in every allowed dimension by taking unit coordinates at residue zero. Two nonzero coordinates are allowed, and the paper derives total probability one for admissible inputs.",
+        "preparer": "site-publication-5557f2300ad23147eccdf7fd021a5980831a68cc",
+        "reviewer": "site-review-CVZS2yLExbt8uy5Mjlu7Sxl-6pVjIlPTgBvVKSMzdG8",
+        "source_sha256": "68e3d433f2d07658342a267194c8baf209bcab293c3b13de65d408fc47e21d96",
+        "target_digest": "15c5cf1506754fadafa1732178601f538716f718b9a0a0d5e35900474a7ed421"
+      },
       "source": {
         "authors": [
           "Diego S. Starke",
@@ -37,7 +61,7 @@
         "revision": "5557f2300ad23147eccdf7fd021a5980831a68cc",
         "sha256": "68e3d433f2d07658342a267194c8baf209bcab293c3b13de65d408fc47e21d96"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "15c5cf1506754fadafa1732178601f538716f718b9a0a0d5e35900474a7ed421"
     }
   }
