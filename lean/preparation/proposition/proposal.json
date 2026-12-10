@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ be an integer. Charlie shares two normalized bipartite pure states with Alice and Bob, with inputs\n$$\n\\lvert\\xi\\rangle_{AC}=\\sum_j c_j\\lvert j,j\\rangle_{AC},\\qquad\n\\lvert\\eta\\rangle_{C'B}=\\sum_k b_k\\lvert k,k\\rangle_{C'B}.\n$$\nFor a coefficient vector",
+      "id": "normalized-inputs",
+      "lean_fragment": "  ∀ (d : ℕ) [NeZero d] (c b : ZMod d → ℂ), 2 ≤ d →\n    (∑ j, ‖c j‖ ^ 2) = 1 → (∑ k, ‖b k‖ ^ 2) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a coefficient vector $a$ in Schmidt form, set $E_{\\ell_1}(a)=\\sum_{j\\ne k}|a_ja_k|$, summing over ordered pairs of distinct indices.",
+      "id": "unscaled-entanglement",
+      "lean_fragment": "noncomputable def StarkeSwapping.El1 (d : ℕ) [NeZero d] (a : ZMod d → ℂ) : ℝ :=\n  ∑ j, ∑ k, if j = k then 0 else ‖a j * a k‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Charlie measures $CC'$ in the generalized Bell basis. For outcome $(p,q)$, the unnormalized state of $AB$ is\n$$\n\\phi_{pq}=\\frac{1}{\\sqrt d}\\sum_k c_{p+k}b_k\\overline{\\omega}^{\\,qk}\\lvert p+k,k\\rangle_{AB},\n\\qquad \\omega=\\exp(2\\pi i/d),\n$$\nwhere indices are added modulo $d$.",
+      "id": "bell-conditional-state",
+      "lean_fragment": "noncomputable def StarkeSwapping.omega (d : ℕ) : ℂ := Complex.exp ((2 * Real.pi / d : ℝ) * Complex.I)\n\n/-- The unnormalized AB state obtained by the Bell outcome (p,q) on CC'.\nThe computational basis ket |p+k,k⟩ is represented by its delta function. -/\nnoncomputable def StarkeSwapping.phi (d : ℕ) [NeZero d] (c b : ZMod d → ℂ) (p q : ZMod d) :\n    (ZMod d × ZMod d) → ℂ :=\n  fun x => (1 / (Real.sqrt d : ℂ)) * ∑ k : ZMod d,\n    c (p + k) * b k * star (StarkeSwapping.omega d) ^ (q.val * k.val) *\n      if x = (p + k, k) then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The outcome has probability $P_{pq}=\\|\\phi_{pq}\\|^2$. For $P_{pq}>0$, write $a^{(p,q)}$ for the coefficient vector of $\\phi_{pq}/\\|\\phi_{pq}\\|$ in the displayed Schmidt form. The mean output entanglement is $\\overline{E}=\\sum_{p,q:\\,P_{pq}>0}P_{pq}E_{\\ell_1}(a^{(p,q)})$, with zero contribution from outcomes of probability zero.",
+      "id": "outcome-weighted-average",
+      "lean_fragment": "noncomputable def StarkeSwapping.averageEl1 (d : ℕ) [NeZero d] (c b : ZMod d → ℂ) : ℝ :=\n  ∑ p, ∑ q, if StarkeSwapping.prob d c b p q = 0 then 0 else\n    StarkeSwapping.prob d c b p q * StarkeSwapping.El1 d (fun k =>\n      StarkeSwapping.phi d c b p q (p + k, k) / (StarkeSwapping.stateNorm d (StarkeSwapping.phi d c b p q) : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the inequality\n$$\n\\overline{E}\\le \\frac{E_{\\ell_1}(c)\\,E_{\\ell_1}(b)}{d-1}\n$$\nhold for every $d\\ge 2$ and every pair of inputs as above?",
+      "id": "improved-product-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) [NeZero d] (c b : ZMod d → ℂ), 2 ≤ d →\n    (∑ j, ‖c j‖ ^ 2) = 1 → (∑ k, ‖b k‖ ^ 2) = 1 →\n    StarkeSwapping.averageEl1 d c b ≤\n      StarkeSwapping.El1 d c * StarkeSwapping.El1 d b / ((d : ℝ) - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5557f2300ad23147eccdf7fd021a5980831a68cc",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the original conjecture with independently normalized complex inputs, an explicit Bell-outcome average, and zero weight for impossible outcomes. The proof contribution cites the fixed refutation of this proposition.",
+      "credit": "Diego S. Starke, Marcos L. W. Basso, Lucas C. Céleri and Jonas Maziero posed Eq. (59) and derived Eqs. (48) and (57). The pinned TrureTuring theorem supplies the dimension-four refutation.",
+      "motivation": "The dimension-dependent factor suggested by the exact qubit and qutrit calculations would sharpen the paper’s general product bound for the mean entanglement distributed by Bell measurement.",
+      "statement": "Let $d\\ge 2$ be an integer. Charlie shares two normalized bipartite pure states with Alice and Bob, with inputs\n$$\n\\lvert\\xi\\rangle_{AC}=\\sum_j c_j\\lvert j,j\\rangle_{AC},\\qquad\n\\lvert\\eta\\rangle_{C'B}=\\sum_k b_k\\lvert k,k\\rangle_{C'B}.\n$$\nFor a coefficient vector $a$ in Schmidt form, set $E_{\\ell_1}(a)=\\sum_{j\\ne k}|a_ja_k|$, summing over ordered pairs of distinct indices.\n\nCharlie measures $CC'$ in the generalized Bell basis. For outcome $(p,q)$, the unnormalized state of $AB$ is\n$$\n\\phi_{pq}=\\frac{1}{\\sqrt d}\\sum_k c_{p+k}b_k\\overline{\\omega}^{\\,qk}\\lvert p+k,k\\rangle_{AB},\n\\qquad \\omega=\\exp(2\\pi i/d),\n$$\nwhere indices are added modulo $d$. The outcome has probability $P_{pq}=\\|\\phi_{pq}\\|^2$. For $P_{pq}>0$, write $a^{(p,q)}$ for the coefficient vector of $\\phi_{pq}/\\|\\phi_{pq}\\|$ in the displayed Schmidt form. The mean output entanglement is $\\overline{E}=\\sum_{p,q:\\,P_{pq}>0}P_{pq}E_{\\ell_1}(a^{(p,q)})$, with zero contribution from outcomes of probability zero.\n\nDoes the inequality\n$$\n\\overline{E}\\le \\frac{E_{\\ell_1}(c)\\,E_{\\ell_1}(b)}{d-1}\n$$\nhold for every $d\\ge 2$ and every pair of inputs as above?",
+      "title": "Starke–Basso–Céleri–Maziero conjecture on the improved product bound for qudit entanglement swapping"
+    },
+    "zh": {
+      "contribution": "冻结目标给出归一化复数输入和贝尔测量结果的加权平均，约定零概率结果的贡献为零。解答引用同一命题的固定上游否证。",
+      "credit": "Diego S. Starke、Marcos L. W. Basso、Lucas C. Céleri 和 Jonas Maziero 提出式 (59)，并推导式 (48) 和 (57)。维数四的形式化否证归于固定提交中的 TrureTuring 声明。",
+      "motivation": "论文从二能级和三能级系统的精确公式出发，提出含维数因子的乘积上界，用于约束广义贝尔测量所分配的平均纠缠。",
+      "statement": "设 $d\\ge 2$ 为整数。Charlie 分别与 Alice 和 Bob 共享以下两个归一化的双体纯态\n$$\n\\lvert\\xi\\rangle_{AC}=\\sum_j c_j\\lvert j,j\\rangle_{AC},\\qquad\n\\lvert\\eta\\rangle_{C'B}=\\sum_k b_k\\lvert k,k\\rangle_{C'B}.\n$$\n对施密特形式中的系数向量 $a$，定义 $E_{\\ell_1}(a)=\\sum_{j\\ne k}|a_ja_k|$，求和遍历所有不同指标组成的有序对。\n\nCharlie 对 $CC'$ 作广义贝尔基测量。测得 $(p,q)$ 时，$AB$ 的未归一化态为\n$$\n\\phi_{pq}=\\frac{1}{\\sqrt d}\\sum_k c_{p+k}b_k\\overline{\\omega}^{\\,qk}\\lvert p+k,k\\rangle_{AB},\n\\qquad \\omega=\\exp(2\\pi i/d),\n$$\n其中指标按模 $d$ 相加。该结果的概率为 $P_{pq}=\\|\\phi_{pq}\\|^2$。当 $P_{pq}>0$ 时，记 $a^{(p,q)}$ 为归一化态 $\\phi_{pq}/\\|\\phi_{pq}\\|$ 在上述施密特形式中的系数向量。输出纠缠的平均值为 $\\overline{E}=\\sum_{p,q:\\,P_{pq}>0}P_{pq}E_{\\ell_1}(a^{(p,q)})$，零概率结果的贡献为零。\n\n对所有 $d\\ge 2$ 和所有上述输入态，是否都有\n$$\n\\overline{E}\\le \\frac{E_{\\ell_1}(c)\\,E_{\\ell_1}(b)}{d-1}\\,?\n$$",
+      "title": "Starke–Basso–Céleri–Maziero 多能级量子系统纠缠交换的改进乘积上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-031045-F4CB-StarkeQuditSwappingProductBound",
+  "review_scope": {
+    "boundary_cases": "The domain includes dimensions two and three, coefficients equal to zero and probability-zero outcomes. The average uses the zero summand for impossible outcomes and divides by the Hilbert norm only on the other branch.",
+    "correspondence": {
+      "conclusion": "The mean of the unscaled conditional entanglements weighted by outcome probabilities is at most the product of the unscaled input entanglements divided by d minus one.",
+      "correspondence": "ZMod d implements the modular indices and the conditional state uses a delta function for each supported basis ket. The norm, probability, entanglement and average map term by term to the manuscript.",
+      "definitions": "Equations (4) and (7) give the phase and generalized Bell basis. Equations (19), (20), (24) and (25) specify the inputs and measure, and Eqs. (30), (31), (35), (37) and (41) define the conditional amplitudes, probabilities and mean.",
+      "hypotheses": "All subsystems have one common integer dimension of at least two. The two pure inputs in the displayed basis carry arbitrary complex coefficients subject to separate unit squared norms.",
+      "reviewer": "site-review-CVZS2yLExbt8uy5Mjlu7Sxl-6pVjIlPTgBvVKSMzdG8",
+      "scope": "The positive conjecture covers every permitted dimension and input pair. The dimension-normalized restatement and the fixed distinct-index shifted sum in the paragraph after Eq. (59) are equivalent formulations.",
+      "source_statement": "ArXiv:2508.00813v2, Section IV.B, p. 8, Eq. (59) states the improved product upper bound for the post-measurement average. Section V reiterates the same conjecture for general qudit systems."
+    },
+    "dependencies": "The target uses the generalized Bell and orthonormal basis conventions as explicit amplitude formulas in Mathlib. Its six helper definitions and the proposition have the same code bodies as the fixed upstream declaration after renaming.",
+    "domains": "The dimension lives in ℕ and is at least two. Residues in ZMod d index complex coefficient functions and Bell outcomes. Probabilities, entanglements and the denominator belong to ℝ.",
+    "nonvacuity": "Both input norms can be one in every allowed dimension by taking unit coordinates at residue zero. Two nonzero coordinates are allowed, and the paper derives total probability one for admissible inputs.",
+    "preparer": "site-publication-5557f2300ad23147eccdf7fd021a5980831a68cc",
+    "reviewer": "site-review-CVZS2yLExbt8uy5Mjlu7Sxl-6pVjIlPTgBvVKSMzdG8",
+    "source_sha256": "68e3d433f2d07658342a267194c8baf209bcab293c3b13de65d408fc47e21d96",
+    "target_digest": "15c5cf1506754fadafa1732178601f538716f718b9a0a0d5e35900474a7ed421"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Diego S. Starke",
+      "Marcos L. W. Basso",
+      "Lucas C. Céleri",
+      "Jonas Maziero"
+    ],
+    "locator": "Section IV.B, “The qutrit case and a conjecture,” p. 8, Eq. (59).",
+    "path": "README.md",
+    "prior_credit": "Starke, Basso, Céleri, and Maziero posed Eq. (59) and derived the low-dimensional formulas in Eqs. (48) and (57). TrureTuring formally refuted Eq. (59) with two identical normalized inputs in dimension four.",
+    "revision": "5557f2300ad23147eccdf7fd021a5980831a68cc",
+    "sha256": "68e3d433f2d07658342a267194c8baf209bcab293c3b13de65d408fc47e21d96"
+  },
+  "source_digest": "68e3d433f2d07658342a267194c8baf209bcab293c3b13de65d408fc47e21d96",
+  "sources": {
+    "README.md": {
+      "sha256": "68e3d433f2d07658342a267194c8baf209bcab293c3b13de65d408fc47e21d96"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\n\nopen scoped BigOperators\n\n/-- The phase of the generalized Bell basis, exp(2πi/d). -/\nnoncomputable def StarkeSwapping.omega (d : ℕ) : ℂ := Complex.exp ((2 * Real.pi / d : ℝ) * Complex.I)\n\n/-- The unnormalized AB state obtained by the Bell outcome (p,q) on CC'.\nThe computational basis ket |p+k,k⟩ is represented by its delta function. -/\nnoncomputable def StarkeSwapping.phi (d : ℕ) [NeZero d] (c b : ZMod d → ℂ) (p q : ZMod d) :\n    (ZMod d × ZMod d) → ℂ :=\n  fun x => (1 / (Real.sqrt d : ℂ)) * ∑ k : ZMod d,\n    c (p + k) * b k * star (StarkeSwapping.omega d) ^ (q.val * k.val) *\n      if x = (p + k, k) then 1 else 0\n\n/-- The Hilbert norm in the computational orthonormal basis. -/\nnoncomputable def StarkeSwapping.stateNorm (d : ℕ) [NeZero d] (v : (ZMod d × ZMod d) → ℂ) : ℝ :=\n  Real.sqrt (∑ x, ‖v x‖ ^ 2)\n\n/-- The probability of the Bell outcome (p,q), the squared Hilbert norm of the unnormalized state. -/\nnoncomputable def StarkeSwapping.prob (d : ℕ) [NeZero d] (c b : ZMod d → ℂ) (p q : ZMod d) : ℝ :=\n  StarkeSwapping.stateNorm d (StarkeSwapping.phi d c b p q) ^ 2\n\n/-- The l₁ entanglement for Schmidt coefficients a in ∑k aₖ |σ(k),k⟩.\nThe sum is over ordered pairs of distinct indices. -/\nnoncomputable def StarkeSwapping.El1 (d : ℕ) [NeZero d] (a : ZMod d → ℂ) : ℝ :=\n  ∑ j, ∑ k, if j = k then 0 else ‖a j * a k‖\n\n/-- The outcome-weighted entanglement of the normalized post-measurement states.\nZero-probability outcomes contribute zero. Each state has Schmidt support σ(k)=p+k. -/\nnoncomputable def StarkeSwapping.averageEl1 (d : ℕ) [NeZero d] (c b : ZMod d → ℂ) : ℝ :=\n  ∑ p, ∑ q, if StarkeSwapping.prob d c b p q = 0 then 0 else\n    StarkeSwapping.prob d c b p q * StarkeSwapping.El1 d (fun k =>\n      StarkeSwapping.phi d c b p q (p + k, k) / (StarkeSwapping.stateNorm d (StarkeSwapping.phi d c b p q) : ℂ))\n\n/-- The improved upper-bound conjecture of Starke, Basso, Céleri and Maziero.\nThe paper's second coefficient vector dₖ is renamed bₖ. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) [NeZero d] (c b : ZMod d → ℂ), 2 ≤ d →\n    (∑ j, ‖c j‖ ^ 2) = 1 → (∑ k, ‖b k‖ ^ 2) = 1 →\n    StarkeSwapping.averageEl1 d c b ≤\n      StarkeSwapping.El1 d c * StarkeSwapping.El1 d b / ((d : ℝ) - 1)\n",
+    "state": "preparing",
+    "target_digest": "15c5cf1506754fadafa1732178601f538716f718b9a0a0d5e35900474a7ed421"
+  },
+  "target_id": "proposition"
+}
