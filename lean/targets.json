@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-031045-F4CB-StarkeQuditSwappingProductBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge 2$ be an integer. Charlie shares two normalized bipartite pure states with Alice and Bob, with inputs\n$$\n\\lvert\\xi\\rangle_{AC}=\\sum_j c_j\\lvert j,j\\rangle_{AC},\\qquad\n\\lvert\\eta\\rangle_{C'B}=\\sum_k b_k\\lvert k,k\\rangle_{C'B}.\n$$\nFor a coefficient vector $a$ in Schmidt form, set $E_{\\ell_1}(a)=\\sum_{j\\ne k}|a_ja_k|$, summing over ordered pairs of distinct indices.\n\nCharlie measures $CC'$ in the generalized Bell basis. For outcome $(p,q)$, the unnormalized state of $AB$ is\n$$\n\\phi_{pq}=\\frac{1}{\\sqrt d}\\sum_k c_{p+k}b_k\\overline{\\omega}^{\\,qk}\\lvert p+k,k\\rangle_{AB},\n\\qquad \\omega=\\exp(2\\pi i/d),\n$$\nwhere indices are added modulo $d$. The outcome has probability $P_{pq}=\\|\\phi_{pq}\\|^2$. For $P_{pq}>0$, write $a^{(p,q)}$ for the coefficient vector of $\\phi_{pq}/\\|\\phi_{pq}\\|$ in the displayed Schmidt form. The mean output entanglement is $\\overline{E}=\\sum_{p,q:\\,P_{pq}>0}P_{pq}E_{\\ell_1}(a^{(p,q)})$, with zero contribution from outcomes of probability zero.\n\nDoes the inequality\n$$\n\\overline{E}\\le \\frac{E_{\\ell_1}(c)\\,E_{\\ell_1}(b)}{d-1}\n$$\nhold for every $d\\ge 2$ and every pair of inputs as above?",
+          "title": "Starke–Basso–Céleri–Maziero conjecture on the improved product bound for qudit entanglement swapping",
+          "value": "The conjectured factor $1/(d-1)$ would extend the exact qubit and qutrit product formulas to an upper bound in every dimension."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 2$ 为整数。Charlie 分别与 Alice 和 Bob 共享以下两个归一化的双体纯态\n$$\n\\lvert\\xi\\rangle_{AC}=\\sum_j c_j\\lvert j,j\\rangle_{AC},\\qquad\n\\lvert\\eta\\rangle_{C'B}=\\sum_k b_k\\lvert k,k\\rangle_{C'B}.\n$$\n对施密特形式中的系数向量 $a$，定义 $E_{\\ell_1}(a)=\\sum_{j\\ne k}|a_ja_k|$，求和遍历所有不同指标组成的有序对。\n\nCharlie 对 $CC'$ 作广义贝尔基测量。测得 $(p,q)$ 时，$AB$ 的未归一化态为\n$$\n\\phi_{pq}=\\frac{1}{\\sqrt d}\\sum_k c_{p+k}b_k\\overline{\\omega}^{\\,qk}\\lvert p+k,k\\rangle_{AB},\n\\qquad \\omega=\\exp(2\\pi i/d),\n$$\n其中指标按模 $d$ 相加。该结果的概率为 $P_{pq}=\\|\\phi_{pq}\\|^2$。当 $P_{pq}>0$ 时，记 $a^{(p,q)}$ 为归一化态 $\\phi_{pq}/\\|\\phi_{pq}\\|$ 在上述施密特形式中的系数向量。输出纠缠的平均值为 $\\overline{E}=\\sum_{p,q:\\,P_{pq}>0}P_{pq}E_{\\ell_1}(a^{(p,q)})$，零概率结果的贡献为零。\n\n对所有 $d\\ge 2$ 和所有上述输入态，是否都有\n$$\n\\overline{E}\\le \\frac{E_{\\ell_1}(c)\\,E_{\\ell_1}(b)}{d-1}\\,?\n$$",
+          "title": "Starke–Basso–Céleri–Maziero 多能级量子系统纠缠交换的改进乘积上界猜想",
+          "value": "猜想中的因子 $1/(d-1)$ 若成立，就将二能级和三能级情形的精确乘积公式推广为适用于任意维数的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Diego S. Starke",
+          "Marcos L. W. Basso",
+          "Lucas C. Céleri",
+          "Jonas Maziero"
+        ],
+        "locator": "Section IV.B, “The qutrit case and a conjecture,” p. 8, Eq. (59).",
+        "path": "README.md",
+        "prior_credit": "Starke, Basso, Céleri, and Maziero posed Eq. (59) and derived the low-dimensional formulas in Eqs. (48) and (57). TrureTuring formally refuted Eq. (59) with two identical normalized inputs in dimension four.",
+        "revision": "5557f2300ad23147eccdf7fd021a5980831a68cc",
+        "sha256": "68e3d433f2d07658342a267194c8baf209bcab293c3b13de65d408fc47e21d96"
+      },
+      "state": "preparing",
+      "target_digest": "15c5cf1506754fadafa1732178601f538716f718b9a0a0d5e35900474a7ed421"
+    }
+  }
 }
