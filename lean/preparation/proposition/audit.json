@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included, and zero coefficients are allowed even when some Bell outcomes have probability zero. Dimension one lies outside the stated lower bound.",
+      "clause": "normalized-inputs",
+      "conclusion": "Each admissible pair enters the same bound for the outcome-weighted output entanglement, with its own two input entanglements as factors on the right.",
+      "definitions": "Equations (19) and (20) specify the two diagonal pure states by their coefficients in orthonormal product bases. A coefficient function on ZMod d supplies exactly those coordinates.",
+      "dependencies": "The coefficient representation uses the common dimension and orthonormal input bases of Eqs. (19) and (20). Lean uses ZMod d and complex norms from Mathlib.",
+      "hypotheses": "Page 4 imposes unit squared norm separately on each input in the common dimension. Lean places the two real sums of squared complex norms in separate antecedents.",
+      "nonvacuity": "In each permitted dimension the functions supported at a single residue with value one satisfy both normalization equations. Full-support normalized coefficient functions are also allowed.",
+      "quantifiers": "The target ranges over every natural dimension at least two and two independently chosen functions from ZMod d to the complex numbers.",
+      "scope_and_credit": "Starke, Basso, Céleri and Maziero fix the displayed diagonal-marginal pure states in Sections III and IV. The target uses that input family and renames the paper’s second coefficient vector to b.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal contributes zero through the equality branch. A zero coefficient kills each associated term, and a unit vector supported at one residue has zero entanglement.",
+      "clause": "unscaled-entanglement",
+      "conclusion": "StarkeSwapping.El1 assigns identical values to the input and output vectors as the corresponding off-diagonal sums in the paper, including both orders of each distinct pair.",
+      "definitions": "Eqs. (24), (25) and (37) use the unscaled ordered sum of the moduli of pairwise coefficient products in a Schmidt basis. Lean represents the modulus by the complex norm of each product.",
+      "dependencies": "Equations (24) and (25) give the input convention and Eq. (37) gives the output convention on shifted Schmidt support. Lean takes finite sums of complex norms.",
+      "hypotheses": "The physical vectors are drawn from normalized diagonal pure inputs or from conditional states on the injectively indexed support k ↦ (p + k, k).",
+      "nonvacuity": "An admissible vector supported on two residues with equal positive magnitudes gives a nonzero ordered-pair sum. This applies in every permitted dimension.",
+      "quantifiers": "For each input or normalized conditional vector the double sum ranges over both coordinate indices in ZMod d, with the same finite index domain for either factor.",
+      "scope_and_credit": "The four paper authors use the unscaled convention in Eq. (59). Their normalized formulation on the same page divides each entanglement by the positive real number d minus one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift wraps in ZMod d, the class of zero supplies exponent zero when q or k is zero, and coordinates off the shifted support have amplitude zero.",
+      "clause": "bell-conditional-state",
+      "conclusion": "The AB amplitude at (p + k, k) is the product of the two coefficients and the conjugate phase to the integer power q.val times k.val, divided by the positive square root of d.",
+      "definitions": "Equations (4), (7), (29) and (30) give exp(2πi/d), the Bell basis and its conjugated projection phase. In Lean star is complex conjugation and the indicator selects the ket coordinate.",
+      "dependencies": "The orthonormal computational bases identify the ket with a delta function. The paper defines its shift in Eq. (5) and uses residue representatives in Eqs. (7) and (30).",
+      "hypotheses": "All four systems have the same dimension with d at least two. The two input vectors use Eqs. (19) and (20), and the measurement acts jointly on Charlie’s C and C-prime systems.",
+      "nonvacuity": "Two one-coordinate normalized inputs at residue zero yield a nonzero AB amplitude for p = 0, so there are admissible inputs with positive-probability Bell outcomes.",
+      "quantifiers": "For each input pair and every pair of outcomes p and q, Lean specifies the amplitude at each computational AB coordinate by summing over every residue k.",
+      "scope_and_credit": "The Starke–Basso–Céleri–Maziero protocol uses the standard generalized Bell measurement. The target defines its AB conditional amplitudes with the same phase and support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean tests equality to zero before division. A nonnegative probability that differs from zero is positive, and its norm is nonzero. A zero-probability outcome contributes zero.",
+      "clause": "outcome-weighted-average",
+      "conclusion": "The positive-probability term multiplies the normalized state’s unscaled entanglement by its probability. The resulting sum is the mean output entering Eq. (59).",
+      "definitions": "Eqs. (31) and (35) identify the squared Hilbert norm as the probability and divide by the norm to normalize. Eq. (41) defines the probability-weighted sum used in Lean.",
+      "dependencies": "The calculation uses the previously defined phi and El1 together with stateNorm and prob. Translation by p is bijective, so phi evaluated on (p + k, k) lists the Schmidt-form amplitudes.",
+      "hypotheses": "The Hilbert norm is the square root of a sum of squared complex moduli on the orthonormal AB basis. Squaring it makes the probability nonnegative.",
+      "nonvacuity": "The normalization conditions and Eqs. (32) and (33) give total Bell probability one. At least one conditional state in the average is defined for each allowed pair of inputs.",
+      "quantifiers": "Both sums range over all d squared individual Bell outcomes. The normalization within the summand applies to every outcome whose squared Hilbert norm is positive.",
+      "scope_and_credit": "The paper defines the average in Eq. (41) and uses the same average in Eq. (59). The explicit zero contribution records the weight of an impossible outcome without requiring its normalized ket.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real denominator is positive because d is at least two. Eq. (48) gives equality at d = 2 and Eq. (57) gives equality at d = 3, both within the Lean domain.",
+      "clause": "improved-product-bound",
+      "conclusion": "Eq. (59) conjectures that the average is at most the scaled product. The frozen target places averageEl1 on the left of ≤ with the exact factor 1/(d − 1) on the right.",
+      "definitions": "The left side is the unscaled average from Eq. (41). The right side is the product of the two unscaled input measures from Eqs. (24) and (25), divided by the real number d minus one.",
+      "dependencies": "The proposition directly invokes the three quantities defined by phi, the Hilbert norm and probability, and El1 and averageEl1. The frozen target imports the same Mathlib module as the pinned upstream definition.",
+      "hypotheses": "The inputs meet the common dimension and independent unit norm conditions from Section III, and the conditional states arise from the generalized Bell basis of Section II.",
+      "nonvacuity": "The dimension and normalization antecedents are jointly satisfiable, including at dimension four. The upstream result instantiates them with two identical normalized inputs.",
+      "quantifiers": "The universal quantifiers precede both normalization assumptions and the dimension bound. There is one inequality for the mean for each admissible dimension and input pair.",
+      "scope_and_credit": "The four paper authors conjectured the universally quantified bound in arXiv:2508.00813v2, Eq. (59). TrureTuring’s fixed result establishes its negation using the dimension-four witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ac0100c1385f26add610a402eba8dd1ad1ebd0bda5d212766eb576b56ca46445",
+  "repository": "lean4human/L4H-20261210-031045-F4CB-StarkeQuditSwappingProductBound",
+  "reviewer_operation": "site-review-CVZS2yLExbt8uy5Mjlu7Sxl-6pVjIlPTgBvVKSMzdG8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sections II–IV specify the Bell basis, common dimensions, independent normalized pure inputs, the unscaled measure and the probability-weighted output. The audited rows cover these definitions and the complete universal inequality of Eq. (59). Section IV.B’s normalized and fixed-pair forms describe the same conjecture. The paper derives the low-dimensional cases and leaves the general bound open in v2. The separate fixed TrureTuring result refutes the same positive target.",
+  "source_digest": "68e3d433f2d07658342a267194c8baf209bcab293c3b13de65d408fc47e21d96",
+  "target_id": "proposition"
+}
